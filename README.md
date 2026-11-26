@@ -1,3 +1,19 @@
+# Cassandra-Like DB
+
+A distributed database inspired by Cassandra, written from scratch in Rust. We built it as a team of four for Taller de Programación at FIUBA. To show it working, we also built a flight-tracking app on top of it: a simulator writes flight positions to the cluster and a GUI shows them on a map.
+
+How it works:
+
+- There is no master. Data is split across nodes with consistent hashing, so any node can take a query and forward it to the right ones.
+- Nodes find each other and detect failures through a gossip protocol.
+- Each row is stored on three nodes. The client can ask for consistency ONE or QUORUM. Replicas that fall behind get fixed with read repair, and writes meant for a node that's down are kept (hinted handoff) and sent to it when it comes back.
+- Queries use a subset of CQL with our own lexer and parser. Client and server talk through a binary protocol based on Cassandra's.
+- Each node runs in Docker. `start.sh n` generates a compose file for n nodes, and you can kill or add nodes while it's running.
+
+What I worked on: together with the team I worked on the core of the database: consistent hashing, replication, read repair, hinted handoff, the CQL parser and the binary protocol. On my own I built the client/server communication, query processing, consistency levels (ONE/QUORUM), most of the GUI and the flight simulator that feeds it.
+
+---
+
 # Taller de Programacion {Grupo: Ferris}
 
 ## Integrantes
