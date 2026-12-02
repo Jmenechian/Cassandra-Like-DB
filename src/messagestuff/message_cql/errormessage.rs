@@ -52,10 +52,11 @@ mod tests {
     fn test_error_message() -> Result<(), MyError> {
         let expected_error: ErrorMessage = ErrorMessage {
             error: "Hola".to_string(),
-            code: 0 as i32,
+            code: 0_i32,
         };
         let bytes: Vec<u8> = expected_error.to_bytes();
         let (_error, _) = ErrorMessage::from_bytes(bytes)?;
-        Ok(assert_eq!(_error, expected_error))
+        assert_eq!(_error, expected_error);
+        Ok(())
     }
 }

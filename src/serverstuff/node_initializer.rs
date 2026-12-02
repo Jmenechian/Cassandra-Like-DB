@@ -139,10 +139,7 @@ pub fn handle_disengage(sender_disengage: Sender<u8>) -> Result<(), MyError> {
 
 /// Nos conectamos al adress indicado.
 pub fn try_connect(socket: SocketAddr) -> Option<TcpStream> {
-    match TcpStream::connect(socket) {
-        Ok(stream) => Some(stream),
-        Err(_) => None,
-    }
+    TcpStream::connect(socket).ok()
 }
 
 fn listen<F>(

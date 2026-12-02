@@ -61,6 +61,7 @@ mod tests {
         };
         let bytes: Vec<u8> = expected_query.to_bytes();
         let (_query, _) = QueryMessage::from_bytes(bytes)?;
-        Ok(assert_eq!(_query, expected_query))
+        assert_eq!(_query, expected_query);
+        Ok(())
     }
 }

@@ -16,3 +16,5 @@ Cargo.lock
 # Runtime data written by local nodes
 src/tables/native/
 src/loggerstuff/logs/log_*.txt
+
+.DS_Store

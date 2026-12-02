@@ -227,14 +227,20 @@ impl FlightSimulator {
             // Si vuelo en scheduled -> 3 UPDATE: actualizamos el estado del vuelo a 'Boarding', y en sus corresponientes tablas de origen y destino.
             if flight.status == FlightStatus::Scheduled {
                 flight.set_status(FlightStatus::Boarding);
-                self.update_flight(&flight, vec!["origin", "destination", "flights_in_progress"])?;
+                self.update_flight(
+                    &flight,
+                    vec!["origin", "destination", "flights_in_progress"],
+                )?;
                 continue;
             }
 
             // Si status es boarding -> actualizamos a Airborne
             if flight.status == FlightStatus::Boarding {
                 flight.set_status(FlightStatus::Airborne);
-                self.update_flight(&flight, vec!["origin", "destination", "flights_in_progress"])?;
+                self.update_flight(
+                    &flight,
+                    vec!["origin", "destination", "flights_in_progress"],
+                )?;
                 continue;
             }
 
@@ -249,7 +255,10 @@ impl FlightSimulator {
                 flight.set_status(FlightStatus::Landed);
                 flight.update_speed();
                 flight.update_height();
-                self.update_flight(&flight, vec!["origin", "destination", "flights_in_progress"])?;
+                self.update_flight(
+                    &flight,
+                    vec!["origin", "destination", "flights_in_progress"],
+                )?;
             } else {
                 self.update_flight(&flight, vec!["flights_in_progress"])?;
             }

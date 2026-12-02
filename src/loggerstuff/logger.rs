@@ -16,7 +16,6 @@ impl Logger {
     /// Recibe el numero del nodo y devuelve un nuevo Logger
     pub fn new(num_node: String) -> Result<Logger, MyError> {
         let file = fs::OpenOptions::new()
-            .write(true)
             .create(true)
             .append(true)
             .open(format!("src/loggerstuff/logs/log_{}.txt", num_node))

@@ -62,57 +62,65 @@ mod tests {
     #[test]
     fn test_result_rows_message() -> Result<(), MyError> {
         let expected_result: ResultRowsMessage = ResultRowsMessage {
-            rows_count: 1 as i32,
+            rows_count: 1_i32,
             rows_content: vec!["hola".to_string()],
         };
         let bytes: Vec<u8> = expected_result.to_bytes();
         let (_result, _) = ResultRowsMessage::from_bytes(bytes)?;
-        Ok(assert_eq!(_result, expected_result))
+        assert_eq!(_result, expected_result);
+        Ok(())
     }
 
     #[test]
     fn test_result_rows_message_2() -> Result<(), MyError> {
         let expected_result: ResultRowsMessage = ResultRowsMessage {
-            rows_count: 2 as i32,
+            rows_count: 2_i32,
             rows_content: vec!["hola".to_string(), "chau".to_string()],
         };
         let bytes: Vec<u8> = expected_result.to_bytes();
         let (_result, _) = ResultRowsMessage::from_bytes(bytes)?;
-        Ok(assert_eq!(_result, expected_result))
+        assert_eq!(_result, expected_result);
+        Ok(())
     }
 
     #[test]
     fn test_result_rows_message_3() -> Result<(), MyError> {
         let expected_result: ResultRowsMessage = ResultRowsMessage {
-            rows_count: 2 as i32,
+            rows_count: 2_i32,
             rows_content: vec!["hola".to_string(), "chau".to_string()],
         };
         let mut bytes: Vec<u8> = expected_result.to_bytes();
         bytes.pop();
         if let Err(e) = ResultRowsMessage::from_bytes(bytes) {
             let error = e.to_string();
-            return Ok(assert_eq!(
-                error,
-                "[TCP_STREAM_ERROR]: [No hay suficientes bytes prar leer el <String>]"
-            ));
+            return {
+                assert_eq!(
+                    error,
+                    "[TCP_STREAM_ERROR]: [No hay suficientes bytes prar leer el <String>]"
+                );
+                Ok(())
+            };
         }
         Ok(())
     }
     #[test]
     fn test_result_rows_message_4() -> Result<(), MyError> {
         let expected_result: ResultRowsMessage = ResultRowsMessage {
-            rows_count: 3 as i32,
+            rows_count: 3_i32,
             rows_content: vec!["hola".to_string(), "chau".to_string()],
         };
         let mut bytes: Vec<u8> = expected_result.to_bytes();
         bytes.pop();
         if let Err(e) = ResultRowsMessage::from_bytes(bytes) {
-            return Ok(assert_eq!(
-                e,
-                MyError::TcpStreamError(
-                    "No hay suficientes bytes prar leer el <String>".to_string()
-                )
-            ));
+            return {
+                assert_eq!(
+                    e,
+                    MyError::TcpStreamError(
+                        "No hay suficientes bytes prar leer el <String>".to_string()
+                    )
+                );
+                Ok(())
+            };
         }
         Ok(())
     }

@@ -27,10 +27,10 @@ impl Worker {
             match job {
                 Some(job) => {
                     job();
-                },
+                }
                 None => {
                     // Si no hay trabajos después de 2 segundos, seguimos esperando
-                },
+                }
             }
         });
 
