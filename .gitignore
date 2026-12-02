@@ -12,3 +12,7 @@ Cargo.lock
 
 # MSVC Windows builds of rustc generate these, which store debugging information
 *.pdb
+
+# Runtime data written by local nodes
+src/tables/native/
+src/loggerstuff/logs/log_*.txt
