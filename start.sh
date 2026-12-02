@@ -40,6 +40,7 @@ for i in $(seq 2 $((NUM_NODOS + 1))); do
   IP_ADDRESS="10.0.0.$((i))"  # La IP empieza desde 10.0.0.2
   NODE_NAME="node$i"
   NODE_NUMBER=$((8000 + i))
+  NATIVE_PORT=$((9040 + i))  # node2 -> 9042, node3 -> 9043, ...
 
   echo "Creando nodo $NODE_NAME con IP $IP_ADDRESS"
 
@@ -61,6 +62,7 @@ for i in $(seq 2 $((NUM_NODOS + 1))); do
   export NODE_NAME=$NODE_NAME
   export IP_ADDRESS=$IP_ADDRESS
   export NODE_NUMBER=$NODE_NUMBER
+  export NATIVE_PORT=$NATIVE_PORT
   export COMMAND=$COMMAND
 
   # Usar envsubst para sustituir las variables en la plantilla y agregarlas al archivo
@@ -70,6 +72,7 @@ for i in $(seq 2 $((NUM_NODOS + 1))); do
   unset NODE_NAME
   unset IP_ADDRESS
   unset NODE_NUMBER
+  unset NATIVE_PORT
   unset COMMAND
 done
 
