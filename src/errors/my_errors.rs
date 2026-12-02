@@ -64,7 +64,7 @@ impl fmt::Display for MyError {
 
 impl From<MyError> for io::Error {
     fn from(error: MyError) -> io::Error {
-        io::Error::new(io::ErrorKind::Other, error.to_string())
+        io::Error::other(error.to_string())
     }
 }
 

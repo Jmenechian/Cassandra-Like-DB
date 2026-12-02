@@ -128,7 +128,7 @@ impl Update {
             if !file_headers.contains(header) {
                 return Err(MyError::InvalidColumn(format!(
                     "Column `{}` not valid",
-                    &header
+                    header
                 )));
             }
         }

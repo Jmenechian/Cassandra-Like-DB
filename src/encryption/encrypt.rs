@@ -147,7 +147,7 @@ mod tests {
     fn test_encrypt_message() -> Result<(), MyError> {
         let message = QueryMessage {
             query: "SELECT FROM origin WHERE airport = AEP".to_string(),
-            consistency: 8 as u16,
+            consistency: 8_u16,
         };
         let message_vec = message.to_bytes();
         let message_encrypt = encrypt_body_aes128(message_vec)?;

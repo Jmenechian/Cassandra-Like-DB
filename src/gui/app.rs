@@ -255,7 +255,7 @@ impl MapApp {
                 egui::pos2(screen_x_o, screen_y_o),
                 egui::pos2(screen_x_d, screen_y_d),
             ],
-            Stroke::new(5.0, Color32::GRAY), // Color y grosor de la línea
+            Stroke::new(5.0_f32, Color32::GRAY), // Color y grosor de la línea
         );
     }
 

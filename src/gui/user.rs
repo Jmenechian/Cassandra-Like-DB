@@ -24,10 +24,7 @@ pub struct User {
 
 impl User {
     pub fn new(username: String, password: String) -> Result<Self, MyError> {
-        let role = match User::get_role(username.as_str(), password.as_str()) {
-            Ok(role) => role,
-            Err(e) => return Err(e),
-        };
+        let role = User::get_role(username.as_str(), password.as_str())?;
 
         Ok(User {
             username: username.to_string(),

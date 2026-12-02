@@ -333,10 +333,8 @@ mod tests {
         expected_map.insert("id".to_string(), "ASC".to_string());
         expected_map.insert("name".to_string(), "DESC".to_string());
 
-        match create_table.set_cluster_orderby(clustering_str) {
-            Ok(orderby) => assert_eq!(orderby, expected_map),
-            Err(_) => assert!(false),
-        }
+        let orderby = create_table.set_cluster_orderby(clustering_str);
+        assert_eq!(orderby.ok(), Some(expected_map));
     }
 
     #[test]
@@ -359,7 +357,7 @@ mod tests {
         expected_orderby.insert("log_datetime".to_string(), "DESC".to_string());
 
         assert_eq!(create_table.table_name, "application_logs".to_string());
-        assert_eq!(create_table.if_not_exists, false);
+        assert!(!create_table.if_not_exists);
         assert_eq!(create_table.column_type, expected_columns);
         assert_eq!(
             create_table.columns,
