@@ -1,7 +1,5 @@
 # Cassandra-Like DB
 
-[![CI](https://github.com/Jmenechian/Cassandra-Like-DB/actions/workflows/ci.yml/badge.svg)](https://github.com/Jmenechian/Cassandra-Like-DB/actions/workflows/ci.yml)
-
 A distributed database inspired by Cassandra, written from scratch in Rust. We built it as a team of four for Taller de Programación at FIUBA. To show it working, we also built a flight-tracking app on top of it: a simulator writes flight positions to the cluster and a GUI shows them on a map.
 
 How it works:
@@ -116,7 +114,7 @@ cargo build --bin server
 python tests/integration/test_cassandra_driver.py  # 3 node cluster + real driver and cqlsh
 ```
 
-The integration test starts three nodes and uses the official DataStax Python driver to create a schema, write and read every supported type, run batches, TTLs and `IF NOT EXISTS`, and then kills a node to check that hinted handoff and read repair bring it back up to date. CI runs it on every push.
+The integration test starts three nodes and uses the official DataStax Python driver to create a schema, write and read every supported type, run batches, TTLs and `IF NOT EXISTS`, and then kills a node to check that hinted handoff and read repair bring it back up to date. The same checks are set up as a GitHub Actions workflow in `.github/workflows/ci.yml`.
 
 ---
 
