@@ -136,32 +136,31 @@ impl Node {
     /// Proceso la query y devuelve la tabla en formato String.
     pub fn process_query(&self, query: &mut Query) -> Result<Vec<String>, MyError> {
         query.parse_query()?;
-        let path_table: Arc<RwLock<String>>;
 
-        if [
+        let path_table: Arc<RwLock<String>> = if [
             TABLE_ORIGIN_NAME.to_string(),
             format!("{}_{}", TABLE_ORIGIN_NAME, self.ip),
         ]
         .contains(&query.get_table())
         {
-            path_table = self.path_table_origin.clone();
+            self.path_table_origin.clone()
         } else if [
             TABLE_DESTINATION_NAME.to_string(),
             format!("{}_{}", TABLE_DESTINATION_NAME, self.ip),
         ]
         .contains(&query.get_table())
         {
-            path_table = self.path_table_destination.clone();
+            self.path_table_destination.clone()
         } else if [
             TABLE_FLIGHT_SIMULATOR.to_string(),
             format!("{}_{}", TABLE_FLIGHT_SIMULATOR, self.ip),
         ]
         .contains(&query.get_table())
         {
-            path_table = self.path_table_simulator.clone();
+            self.path_table_simulator.clone()
         } else {
             return Err(MyError::InvalidTable("Tabla no valida".to_string()));
-        }
+        };
         query.execute(path_table)
     }
 }

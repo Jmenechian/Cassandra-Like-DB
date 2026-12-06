@@ -19,11 +19,7 @@ pub struct ConnectionServer {
 impl ConnectionServer {
     /// Se inicializa la conección con el nodo.
     pub fn initialize(mut client: Client) -> Self {
-        let stream = if let Ok(stream) = client.connect() {
-            Some(stream)
-        } else {
-            None
-        };
+        let stream = client.connect().ok();
 
         Self {
             stream,

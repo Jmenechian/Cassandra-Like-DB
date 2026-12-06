@@ -65,6 +65,10 @@ pub fn node_initialize(ip: IpAddr) -> Result<(), MyError> {
         handle_connection_client,
     )?;
 
+    // CQL native protocol (puerto 9042), para drivers de Cassandra y cqlsh
+    crate::native::start(Arc::clone(&current_node), my_ip)
+        .map_err(|e| MyError::Error(format!("No se pudo iniciar el protocolo nativo: {}", e)))?;
+
     let channel = mpsc::channel();
     let sender_disengage: Sender<u8> = channel.0;
     let receiver_disengage: Receiver<u8> = channel.1;
@@ -75,9 +79,13 @@ pub fn node_initialize(ip: IpAddr) -> Result<(), MyError> {
     });
 
     //empiezo gossip
-    let binding = fs::read_to_string(IPS)
-        .map_err(|_| MyError::Error("Error al leer el archivo".to_string()))?;
-    let ips: Vec<&str> = binding.split("\n").collect();
+    // Las semillas salen de NODE_SEEDS (separadas por coma) o del archivo de IPs.
+    let binding = match std::env::var("NODE_SEEDS") {
+        Ok(seeds) if !seeds.is_empty() => seeds.replace(',', "\n"),
+        _ => fs::read_to_string(IPS)
+            .map_err(|_| MyError::Error("Error al leer el archivo".to_string()))?,
+    };
+    let ips: Vec<&str> = binding.split("\n").map(|s| s.trim()).collect();
 
     loop {
         let ips: Vec<IpAddr> = ips
@@ -131,10 +139,7 @@ pub fn handle_disengage(sender_disengage: Sender<u8>) -> Result<(), MyError> {
 
 /// Nos conectamos al adress indicado.
 pub fn try_connect(socket: SocketAddr) -> Option<TcpStream> {
-    match TcpStream::connect(socket) {
-        Ok(stream) => Some(stream),
-        Err(_) => None,
-    }
+    TcpStream::connect(socket).ok()
 }
 
 fn listen<F>(
